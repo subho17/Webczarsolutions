@@ -51,7 +51,7 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "HR & Administration",
     country: "INDIA",
     category: "leadership",
-    src: "/images/team/kajal-thakur.jpg",
+    src: "/images/team/kajal-thakur.jpg?v=2",
     focus: "center 20%",
     tag: "HR & Admin",
     bio: "Identifies and resolves employee concerns to create a more satisfying work environment for employees and employers alike.",
@@ -63,8 +63,8 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "Account Manager, Sales (Domestic)",
     country: "INDIA",
     category: "marketing",
-    src: "/images/team/shanu-kansal.jpg",
-    focus: "center 20%",
+    src: "/images/team/shanu-kansal.jpg?v=2",
+    focus: "62% 20%",
     tag: "Domestic Sales",
     bio: "4+ years experience in the field of customer support. Sets up meetings with potential clients, converts leads into sales and nurtures strong client relationships.",
     skills: ["Client Relations", "Lead Conversion", "Domestic Sales", "Account Management"],
@@ -87,8 +87,8 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "Graphic & Multimedia Consultant",
     country: "INDIA",
     category: "design",
-    src: "/images/team/manish-gupta.jpg",
-    focus: "center 15%",
+    src: "/images/team/manish-gupta.jpg?v=2",
+    focus: "center 30%",
     tag: "Multimedia & UX",
     bio: "23+ years experience in multimedia, graphics, motion, brand and UX consulting with work exposure across India, Indonesia and Singapore.",
     skills: ["Multimedia & Motion", "Brand Strategy", "UX Consulting", "Graphic Design"],
@@ -111,7 +111,7 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "Legal & Admin Support",
     country: "INDIA",
     category: "leadership",
-    src: "/images/team/akshay-kumar.jpg",
+    src: "/images/team/akshay-kumar.jpg?v=2",
     focus: "center 20%",
     tag: "Legal & Admin",
     bio: "Analyzes contracts and agreements for payment recovery, recommends legal actions and advises on negotiation tactics for resolving disputes.",
@@ -207,7 +207,7 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "Product Design & Maintain Servers",
     country: "INDIA",
     category: "leadership",
-    src: "/images/team/ashwani-tuli.jpg",
+    src: "/images/team/ashwani-tuli.jpg?v=2",
     focus: "center 20%",
     tag: "Product & Systems",
     bio: "Specializing in digital product design and server maintenance, ensuring reliable system uptime, robust infrastructure, and seamless user experiences.",
@@ -219,7 +219,7 @@ export const TEAM_DATA: TeamMemberItem[] = [
     role: "Sr. Accountant & Billing",
     country: "INDIA",
     category: "leadership",
-    src: "/images/team/komal-preet.jpg",
+    src: "/images/team/komal-preet.jpg?v=2",
     focus: "center 20%",
     tag: "Finance & Billing",
     bio: "Overseeing financial accounting, billing operations, and compliance with precision to ensure streamlined cash flows and transparent financial management.",
@@ -455,7 +455,6 @@ export default function TeamSection() {
                       alt={item.name}
                       className={styles.cardImg}
                       style={{ objectPosition: item.focus || "center 20%" }}
-                      loading="lazy"
                     />
                   </div>
                   <div className={styles.cardScrim} />

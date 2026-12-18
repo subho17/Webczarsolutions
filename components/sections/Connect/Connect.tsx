@@ -44,14 +44,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Kajal Thakur",
     role: "HR & Administration",
-    src: "/images/team/kajal-thakur.jpg",
+    src: "/images/team/kajal-thakur.jpg?v=2",
     focus: "center 20%",
   },
   {
     name: "Shanu Kansal",
     role: "Account Manager, Sales (Domestic)",
-    src: "/images/team/shanu-kansal.jpg",
-    focus: "center 20%",
+    src: "/images/team/shanu-kansal.jpg?v=2",
+    focus: "62% 20%",
   },
   {
     name: "Roma Gupta",
@@ -64,8 +64,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Manish Gupta",
     role: "Graphic & Multimedia Consultant",
-    src: "/images/team/manish-gupta.jpg",
-    focus: "center 15%",
+    src: "/images/team/manish-gupta.jpg?v=2",
+    focus: "center 30%",
   },
   {
     name: "Chirag Manocha",
@@ -76,7 +76,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Akshay Kumar",
     role: "Legal & Admin Support",
-    src: "/images/team/akshay-kumar.jpg",
+    src: "/images/team/akshay-kumar.jpg?v=2",
     focus: "center 20%",
   },
   {
@@ -114,13 +114,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Ashwani Tuli",
     role: "Product Design & Maintain Servers",
-    src: "/images/team/ashwani-tuli.jpg",
+    src: "/images/team/ashwani-tuli.jpg?v=2",
     focus: "center 20%",
   },
   {
     name: "Komal Preet",
     role: "Sr. Accountant & Billing",
-    src: "/images/team/komal-preet.jpg",
+    src: "/images/team/komal-preet.jpg?v=2",
     focus: "center 20%",
   },
 ];
