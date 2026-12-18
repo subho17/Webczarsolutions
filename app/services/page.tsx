@@ -1,30 +1,43 @@
 import type { Metadata } from "next";
 import { SITE_URL, COMPANY } from "@/lib/site";
 import ServicesHubPage from "@/components/services/ServicesHubPage";
+import { getServicesFaqSchema } from "@/content/servicesFaqs";
 
 export const metadata: Metadata = {
-  title: "Our Services — Webczar Solutions | Technology, Marketing & Cloud Agency",
+  title: "IT Company & Digital Marketing Agency in Mohali | Webczar Solutions",
   description:
-    "Explore Webczar Solutions' full suite of digital capabilities: custom software development, high-converting websites, performance marketing, SEO, WhatsApp API, and AI engineering.",
+    "Webczar Solutions is a premier IT company and digital marketing agency based in Mohali, Punjab. We provide website design & development, custom software, eCommerce, SEO, Google Ads, IVR, bulk SMS, WhatsApp & RCS messaging.",
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
-    title: "Our Services — Webczar Solutions | Technology, Marketing & Cloud Agency",
+    title: "IT Company & Digital Marketing Agency in Mohali | Webczar Solutions",
     description:
-      "Explore Webczar Solutions' full suite of digital capabilities: custom software development, high-converting websites, performance marketing, SEO, WhatsApp API, and AI engineering.",
+      "Webczar Solutions is a premier IT company and digital marketing agency based in Mohali, Punjab. We provide website design & development, custom software, eCommerce, SEO, Google Ads, IVR, bulk SMS, WhatsApp & RCS messaging.",
     url: `${SITE_URL}/services`,
     siteName: COMPANY.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Our Services — Webczar Solutions | Technology, Marketing & Cloud Agency",
+    title: "IT Company & Digital Marketing Agency in Mohali | Webczar Solutions",
     description:
-      "Explore Webczar Solutions' full suite of digital capabilities: custom software development, high-converting websites, performance marketing, SEO, WhatsApp API, and AI engineering.",
+      "Webczar Solutions is a premier IT company and digital marketing agency based in Mohali, Punjab. We provide website design & development, custom software, eCommerce, SEO, Google Ads, IVR, bulk SMS, WhatsApp & RCS messaging.",
   },
 };
 
 export default function ServicesPage() {
-  return <ServicesHubPage />;
+  const faqSchema = getServicesFaqSchema();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+      <ServicesHubPage />
+    </>
+  );
 }

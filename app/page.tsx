@@ -72,13 +72,11 @@ export default function Home() {
           <Certifications />
         </Scene>
 
+
         <Scene order={9} runway={1.6} id="gallery" keepOnMobile>
           <Gallery />
         </Scene>
 
-        <Scene order={10} runway={0.8} id="contact">
-          <Connect />
-        </Scene>
 
         <Scene order={11} runway={1.0} id="team">
           <TeamSection />

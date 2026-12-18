@@ -8,7 +8,7 @@
  * cards use the same circle-fill + roll language as the nav.
  */
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, EASE, prefersReducedMotion } from "@/lib/gsap";
 import Button from "@/components/ui/Button";
 import styles from "./Connect.module.css";
@@ -28,59 +28,118 @@ export interface TeamMember {
    `focus` controls the crop position within the portrait frame.
    Angles and depth (rotate, z, y) can be custom or computed dynamically. */
 export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    name: "Gurpreet Singh",
-    role: "Senior Consultant",
-    src: "/images/team/team-1.jpg",
-    focus: "center 15%",
-    rotate: 20,
-    z: -70,
-    y: -16,
-  },
-  {
-    name: "Priya Sharma",
-    role: "UI/UX & Creative Lead",
-    src: "/images/team/team-2.jpg",
-    focus: "center 22%",
-    rotate: 12,
-    z: -30,
-    y: -8,
-  },
+  // Group 1: Leadership & Core
   {
     name: "Gagan Kalra",
-    role: "Founder & Tech Director",
-    src: "/images/team/team-3.jpg",
-    focus: "center 12%",
-    rotate: 4,
-    z: -5,
-    y: 0,
+    role: "Business Head: Retention",
+    src: "/images/team/gagan-kalra.jpg",
+    focus: "center 15%",
   },
   {
-    name: "Ritu Verma",
-    role: "Operations & HR Lead",
-    src: "/images/team/team-4.jpg",
-    focus: "center 20%",
-    rotate: -4,
-    z: -5,
-    y: 0,
-  },
-  {
-    name: "Neha Gupta",
-    role: "Client Success Manager",
-    src: "/images/team/team-5.jpg",
-    focus: "44% 20%",
-    rotate: -12,
-    z: -30,
-    y: -8,
-  },
-  {
-    name: "Aman Sharma",
-    role: "Full-Stack Engineer",
-    src: "/images/team/team-6.jpg",
+    name: "Sarbjit Singh",
+    role: "Full Stack Developer",
+    src: "/images/team/sarbjit-singh.jpg",
     focus: "center 22%",
-    rotate: -20,
-    z: -70,
-    y: -16,
+  },
+  {
+    name: "Harvinder Singh",
+    role: ".NET Developer, CRM & Apps",
+    src: "/images/team/harvinder-singh.jpg",
+    focus: "center 15%",
+  },
+  {
+    name: "Kajal Thakur",
+    role: "HR & Administration",
+    src: "/images/team/kajal-thakur.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Shanu Kansal",
+    role: "Account Manager, Sales (Domestic)",
+    src: "/images/team/shanu-kansal.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Roma Gupta",
+    role: "Assistant Manager, International Business",
+    src: "/images/team/roma-gupta.jpg",
+    focus: "center 20%",
+  },
+
+  // Group 2: Engineering & Tech Pods
+  {
+    name: "Manish Gupta",
+    role: "Graphic & Multimedia Consultant",
+    src: "/images/team/manish-gupta.jpg",
+    focus: "center 15%",
+  },
+  {
+    name: "Chirag Manocha",
+    role: "Content & Blog Writer",
+    src: "/images/team/chirag-manocha.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Akshay Kumar",
+    role: "Legal & Admin Support",
+    src: "/images/team/akshay-kumar.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Kanha Makkar",
+    role: "Product Photography & Videography",
+    src: "/images/team/kanha-makkar.jpg",
+    focus: "center 18%",
+  },
+  {
+    name: "Harshit Thakur",
+    role: "Graphic & Multimedia, 3D Animation",
+    src: "/images/team/team-9.jpg",
+    focus: "center 18%",
+  },
+  {
+    name: "Amanpreet Singh",
+    role: "Front-End Developer & Designer",
+    src: "/images/team/amanpreet-singh.jpg",
+    focus: "center 18%",
+  },
+
+  // Group 3: Growth, Operations & Systems
+  {
+    name: "Jitin Goel",
+    role: "Networking Manager",
+    src: "/images/team/jitin-goel.jpg",
+    focus: "center 15%",
+  },
+  {
+    name: "Jeenu Maluja",
+    role: "Sr. Developer (.NET)",
+    src: "/images/team/jeenu-maluja.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Subhadeep Chanda",
+    role: "AI Researcher & Software Developer",
+    src: "/images/team/subhadeep-chanda.jpg",
+    focus: "center 18%",
+  },
+  {
+    name: "Anjishnu Shadu",
+    role: "Software Developer & Designer",
+    src: "/images/team/anjishnu-shadu.jpg",
+    focus: "center 18%",
+  },
+  {
+    name: "Ashwani Tuli",
+    role: "Product Design & Maintain Servers",
+    src: "/images/team/ashwani-tuli.jpg",
+    focus: "center 20%",
+  },
+  {
+    name: "Komal Preet",
+    role: "Sr. Accountant & Billing",
+    src: "/images/team/komal-preet.jpg",
+    focus: "center 20%",
   },
 ];
 
@@ -159,6 +218,19 @@ export default function Connect() {
   const root = useRef<HTMLElement>(null);
   const { t } = useLang();
 
+  const PAGE_SIZE = 6;
+  const [page, setPage] = useState(0);
+  const totalPages = Math.ceil(TEAM_MEMBERS.length / PAGE_SIZE);
+
+  const prevPage = () => {
+    setPage((p) => (p === 0 ? totalPages - 1 : p - 1));
+  };
+  const nextPage = () => {
+    setPage((p) => (p === totalPages - 1 ? 0 : p + 1));
+  };
+
+  const visibleMembers = TEAM_MEMBERS.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
   useEffect(() => {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
@@ -204,41 +276,55 @@ export default function Connect() {
           delay: i * 0.4,
         });
       });
-
-      /* cursor: the whole arc leans, each panel adds its own micro-tilt */
-      const panels = gsap.utils.toArray<HTMLElement>(`.${styles.panel}`);
-      const setters = panels.map((p, i) => {
-        const trans = getPanelTransform(i, TEAM_MEMBERS.length, TEAM_MEMBERS[i]);
-        return {
-          rx: gsap.quickTo(p, "rotationX", { duration: 0.9, ease: "power3.out" }),
-          add: gsap.quickTo(p, "rotationY", { duration: 0.9, ease: "power3.out" }),
-          base: trans.rotate,
-        };
-      });
-      const onMove = (e: PointerEvent) => {
-        const r = el.getBoundingClientRect();
-        const cx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        const cy = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        setters.forEach((s) => {
-          s.add(s.base + cx * 5);
-          s.rx(-cy * 4);
-        });
-      };
-      const onLeave = () => setters.forEach((s) => {
-        s.add(s.base);
-        s.rx(0);
-      });
-      el.addEventListener("pointermove", onMove);
-      el.addEventListener("pointerleave", onLeave);
-
-      return () => {
-        el.removeEventListener("pointermove", onMove);
-        el.removeEventListener("pointerleave", onLeave);
-      };
     }, el);
 
     return () => ctx.revert();
   }, []);
+
+  /* Mouse tilt effect & transition animation whenever active page changes */
+  useEffect(() => {
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+
+    /* animate card transition when page switches */
+    gsap.fromTo(
+      el.querySelectorAll(`.${styles.panelInner}`),
+      { autoAlpha: 0, scale: 0.94, y: 14 },
+      { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.03, ease: "power2.out" }
+    );
+
+    /* cursor: the whole arc leans, each panel adds its own micro-tilt */
+    const panels = gsap.utils.toArray<HTMLElement>(`.${styles.panel}`);
+    const setters = panels.map((p, i) => {
+      const trans = getPanelTransform(i, visibleMembers.length, visibleMembers[i]);
+      return {
+        rx: gsap.quickTo(p, "rotationX", { duration: 0.9, ease: "power3.out" }),
+        add: gsap.quickTo(p, "rotationY", { duration: 0.9, ease: "power3.out" }),
+        base: trans.rotate,
+      };
+    });
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const cx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const cy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      setters.forEach((s) => {
+        s.add(s.base + cx * 5);
+        s.rx(-cy * 4);
+      });
+    };
+    const onLeave = () =>
+      setters.forEach((s) => {
+        s.add(s.base);
+        s.rx(0);
+      });
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, [page, visibleMembers]);
 
   return (
     <section className={styles.connect} id="contact" ref={root}>
@@ -266,38 +352,72 @@ export default function Connect() {
         </div>
       </div>
 
-      {/* curved memory arc */}
-      <div className={styles.arc} aria-label="Webczar Solutions Leadership & Team">
-        {TEAM_MEMBERS.map((p, i) => {
-          const trans = getPanelTransform(i, TEAM_MEMBERS.length, p);
-          return (
-            <div
-              className={styles.panel}
-              key={p.src + i}
-              style={
-                {
-                  transform: `translate3d(0, ${trans.y}px, ${trans.z}px) rotateY(${trans.rotate}deg)`,
-                } as React.CSSProperties
-              }
-            >
-              <div className={`${styles.panelInner} ${styles.hasPhoto}`}>
-                <img
-                  className={styles.photo}
-                  src={p.src}
-                  alt={p.name}
-                  style={{ objectPosition: p.focus || "center 20%" }}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className={styles.panelScrim} aria-hidden="true" />
-                <div className={styles.memberMeta}>
-                  <span className={styles.memberName}>{p.name}</span>
-                  <span className={styles.memberRole}>{p.role}</span>
+      {/* curved memory arc with pagination controls */}
+      <div className={styles.arcWrap}>
+        <button
+          type="button"
+          className={`${styles.arcNavBtn} ${styles.arcNavBtnLeft}`}
+          onClick={prevPage}
+          aria-label="Previous Team Members"
+        >
+          ←
+        </button>
+
+        <div className={styles.arc} aria-label="Webczar Solutions Leadership & Team">
+          {visibleMembers.map((p, i) => {
+            const trans = getPanelTransform(i, visibleMembers.length, p);
+            return (
+              <div
+                className={styles.panel}
+                key={p.src + p.name + i}
+                style={
+                  {
+                    transform: `translate3d(0, ${trans.y}px, ${trans.z}px) rotateY(${trans.rotate}deg)`,
+                  } as React.CSSProperties
+                }
+              >
+                <div className={`${styles.panelInner} ${styles.hasPhoto}`}>
+                  <img
+                    className={styles.photo}
+                    src={p.src}
+                    alt={p.name}
+                    style={{ objectPosition: p.focus || "center 20%" }}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className={styles.panelScrim} aria-hidden="true" />
+                  <div className={styles.memberMeta}>
+                    <span className={styles.memberName}>{p.name}</span>
+                    <span className={styles.memberRole}>{p.role}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          className={`${styles.arcNavBtn} ${styles.arcNavBtnRight}`}
+          onClick={nextPage}
+          aria-label="Next Team Members"
+        >
+          →
+        </button>
+
+        {/* pagination dots */}
+        <div className={styles.arcDots} role="tablist" aria-label="Team Groups">
+          {Array.from({ length: totalPages }).map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              className={`${styles.arcDot} ${page === idx ? styles.arcDotActive : ""}`}
+              onClick={() => setPage(idx)}
+              aria-label={`Show team group ${idx + 1}`}
+              aria-selected={page === idx}
+            />
+          ))}
+        </div>
       </div>
 
       {/* social cards */}

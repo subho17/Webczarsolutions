@@ -3,6 +3,7 @@ import { SITE_URL, COMPANY } from "@/lib/site";
 import { TERMS_DATA } from "@/content/legal";
 import LegalPage from "@/components/legal/LegalPage";
 
+
 export const metadata: Metadata = {
   title: "Terms & Conditions — Webczar Solutions",
   description:

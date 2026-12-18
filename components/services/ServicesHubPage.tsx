@@ -4,32 +4,18 @@ import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { SERVICES, SERVICE_CATEGORIES } from "@/content/services";
+import { SERVICES_FAQS } from "@/content/servicesFaqs";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer/Footer";
 import styles from "./ServicesHubPage.module.css";
 
-const GENERAL_FAQS = [
-  {
-    q: "How does Webczar Solutions structure its service agreements?",
-    a: "We offer flexible engagement models tailored to client needs: fixed-price milestone delivery for web and software development, monthly performance retainers for SEO and paid media, and dedicated engineering pods for long-term tech scaling. All contracts feature transparent deliverables and zero hidden fees.",
-  },
-  {
-    q: "Can we bundle multiple services (e.g. Website + SEO + WhatsApp API)?",
-    a: "Yes! Over 70% of our enterprise clients leverage integrated bundles. Bundling development with digital marketing and messaging infrastructure ensures consistent brand alignment, unified conversion tracking, and discounted multi-service packages.",
-  },
-  {
-    q: "How fast can Webczar kick off our project?",
-    a: "Following our initial discovery session and mutual Statement of Work (SOW) sign-off, engineering sprints and design explorations commence within 3 to 5 business days.",
-  },
-  {
-    q: "Who owns the code, creative assets, and ad accounts?",
-    a: "You do. 100% of the code repositories, Figma designs, Google/Meta ad accounts, and intellectual property belong exclusively to your business. We provide complete admin ownership from day one.",
-  },
-  {
-    q: "Do you deliver projects outside the Chandigarh Tricity region?",
-    a: "Absolutely. While headquartered in the Chandigarh-Mohali-Zirakpur tech corridor, Webczar Solutions delivers enterprise systems for clients across North America, the UK, Europe, UAE/GCC, and pan-India with seamless async workflows.",
-  },
-];
+const FAQ_CATEGORIES = [
+  "All",
+  "Digital Marketing & SEO",
+  "Web & Software",
+  "Cloud & Messaging",
+  "Overview",
+] as const;
 
 function ServicesHubContent() {
   const searchParams = useSearchParams();
@@ -49,7 +35,13 @@ function ServicesHubContent() {
   const [userCat, setUserCat] = useState<string | null>(null);
   const selectedCat = userCat ?? matchedCat ?? "All";
   const [searchQuery, setSearchQuery] = useState("");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [faqCat, setFaqCat] = useState<string>("All");
+  const [openFaq, setOpenFaq] = useState<number | null>(1);
+
+  const filteredFaqs = useMemo(() => {
+    if (faqCat === "All") return SERVICES_FAQS;
+    return SERVICES_FAQS.filter((f) => f.category === faqCat);
+  }, [faqCat]);
 
   // Proposal quick form state
   const [formName, setFormName] = useState("");
@@ -440,24 +432,48 @@ function ServicesHubContent() {
         </section>
 
         {/* FAQs */}
-        <section className={styles.faqSection}>
+        <section className={styles.faqSection} id="faq">
           <div className={styles.sectionHeader}>
-            <span className={styles.kicker}>FREQUENTLY ASKED QUESTIONS</span>
+            <span className={styles.kicker}>FREQUENTLY ASKED QUESTIONS — WEBCZAR SOLUTIONS</span>
             <h2 className={styles.sectionH2}>
               Everything You Need to <em>Know</em>
             </h2>
             <p className={styles.sectionDesc}>
-              Clear answers regarding our contracts, engineering standards, and
-              working process.
+              Clear answers regarding our IT services, digital marketing, website development, SEO, custom software, and messaging solutions in Mohali, Punjab &amp; across India.
             </p>
           </div>
 
+          {/* Category Filter Pills */}
+          <div className={styles.faqFilterBar} role="tablist" aria-label="FAQ Categories">
+            {FAQ_CATEGORIES.map((cat) => {
+              const count =
+                cat === "All"
+                  ? SERVICES_FAQS.length
+                  : SERVICES_FAQS.filter((f) => f.category === cat).length;
+              return (
+                <button
+                  type="button"
+                  key={cat}
+                  onClick={() => setFaqCat(cat)}
+                  className={`${styles.faqFilterBtn} ${
+                    faqCat === cat ? styles.faqFilterBtnActive : ""
+                  }`}
+                  role="tab"
+                  aria-selected={faqCat === cat}
+                >
+                  <span>{cat}</span>
+                  <span className={styles.faqFilterCount}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className={styles.faqList}>
-            {GENERAL_FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
+            {filteredFaqs.map((faq) => {
+              const isOpen = openFaq === faq.id;
               return (
                 <div
-                  key={idx}
+                  key={faq.id}
                   className={`${styles.faqItem} ${
                     isOpen ? styles.faqItemOpen : ""
                   }`}
@@ -465,13 +481,29 @@ function ServicesHubContent() {
                   <button
                     type="button"
                     className={styles.faqQuestion}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    onClick={() => setOpenFaq(isOpen ? null : faq.id)}
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
-                    <span className={styles.faqToggle}>+</span>
+                    <div className={styles.faqQuestionLeft}>
+                      <span className={styles.faqNum}>
+                        {String(faq.id).padStart(2, "0")}
+                      </span>
+                      <div className={styles.faqTitleWrap}>
+                        {faq.category && (
+                          <span className={styles.faqCategoryTag}>
+                            {faq.category}
+                          </span>
+                        )}
+                        <span className={styles.faqQuestionText}>{faq.q}</span>
+                      </div>
+                    </div>
+                    <span className={styles.faqToggle} aria-hidden="true">+</span>
                   </button>
-                  {isOpen && <p className={styles.faqAnswer}>{faq.a}</p>}
+                  {isOpen && (
+                    <div className={styles.faqAnswerWrap}>
+                      <p className={styles.faqAnswer}>{faq.a}</p>
+                    </div>
+                  )}
                 </div>
               );
             })}

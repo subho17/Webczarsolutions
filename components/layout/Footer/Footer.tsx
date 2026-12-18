@@ -21,7 +21,6 @@ const COMPANY_LINKS = [
   { label: "Blogs", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
   { label: "Pay Online", href: "/pay-now" },
-  { label: "Our Team", href: "/team" },
   { label: "Careers", href: "/careers" },
 ];
 

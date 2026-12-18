@@ -9,6 +9,7 @@ export interface TeamMemberItem {
   id: string;
   name: string;
   role: string;
+  country?: string;
   category: "leadership" | "engineering" | "design" | "marketing" | "culture";
   src: string;
   focus?: string;
@@ -22,179 +23,219 @@ export const TEAM_DATA: TeamMemberItem[] = [
   {
     id: "gagan-kalra",
     name: "Gagan Kalra",
-    role: "Founder & Tech Director",
+    role: "Business Head: Retention",
+    country: "INDIA",
     category: "leadership",
-    src: "/images/team/team-3.jpg",
-    focus: "center 12%",
-    tag: "Founder & Leadership",
-    bio: "12+ years pioneering custom software development, AI solutions, and digital transformation for modern enterprises worldwide.",
-    skills: ["Tech Leadership", "Software Architecture", "AI & Automation", "Strategic Growth"],
+    src: "/images/team/gagan-kalra.jpg",
+    focus: "center 15%",
+    tag: "Business Head",
+    bio: "Developing a pricing strategy that maximizes profits but considers customer satisfaction. Directing, planning, coordinating, evaluating and maintaining marketing strategy and growth.",
+    skills: ["Pricing Strategy", "Business Head", "Customer Retention", "Marketing Strategy"],
     linkedin: "https://www.linkedin.com/in/gagan-kalra-462bb1343/",
   },
   {
-    id: "gurpreet-singh",
-    name: "Gurpreet Singh",
-    role: "Senior Consultant",
-    category: "leadership",
-    src: "/images/team/team-1.jpg",
+    id: "sarbjit-singh",
+    name: "Sarbjit Singh",
+    role: "Full Stack Developer",
+    country: "UK",
+    category: "engineering",
+    src: "/images/team/sarbjit-singh.jpg",
+    focus: "center 22%",
+    tag: "Full-Stack Dev",
+    bio: "Highly creative lead project developer for iOS & Android platforms. 8+ years experience across PHP, Laravel, React, Next.js, AWS, Python and embedded systems.",
+    skills: ["React / Next.js", "iOS & Android", "PHP / Laravel", "AWS & Cloud"],
+  },
+  {
+    id: "harvinder-singh",
+    name: "Harvinder Singh",
+    role: ".NET Developer, CRM & Apps",
+    country: "INDIA",
+    category: "engineering",
+    src: "/images/team/harvinder-singh.jpg",
     focus: "center 15%",
-    tag: "Consulting & Strategy",
-    bio: "Guiding enterprise clients through digital roadmaps, marketing execution, and high-impact digital initiatives.",
-    skills: ["Enterprise Strategy", "Digital Roadmaps", "Client Growth", "Consulting"],
+    tag: ".NET & CRM",
+    bio: "5+ years experience developing web applications using ASP.Net (C#) and MVC, with strong OOP design and n-Tier application development.",
+    skills: ["ASP.NET (C#)", "MVC Architecture", "CRM Systems", "OOP Design"],
   },
   {
-    id: "priya-sharma",
-    name: "Priya Sharma",
-    role: "UI/UX & Creative Lead",
-    category: "design",
-    src: "/images/team/team-2.jpg",
-    focus: "center 22%",
-    tag: "Design & UX",
-    bio: "Crafting intuitive, human-centered digital experiences, brand identities, and modern design systems that captivate users.",
-    skills: ["UI/UX Architecture", "Figma Design Systems", "Creative Direction", "Interaction Design"],
-  },
-  {
-    id: "ritu-verma",
-    name: "Ritu Verma",
-    role: "Operations & HR Lead",
+    id: "kajal-thakur",
+    name: "Kajal Thakur",
+    role: "HR & Administration",
+    country: "INDIA",
     category: "leadership",
-    src: "/images/team/team-4.jpg",
+    src: "/images/team/kajal-thakur.jpg",
     focus: "center 20%",
-    tag: "People & Operations",
-    bio: "Championing people-first culture, efficient operational workflows, cross-functional collaboration, and talent excellence.",
-    skills: ["People Operations", "Talent Acquisition", "Culture Building", "Workflow Optimization"],
+    tag: "HR & Admin",
+    bio: "Identifies and resolves employee concerns to create a more satisfying work environment for employees and employers alike.",
+    skills: ["HR Operations", "Talent Management", "Employee Relations", "Office Administration"],
   },
   {
-    id: "neha-gupta",
-    name: "Neha Gupta",
-    role: "Client Success Manager",
-    category: "leadership",
-    src: "/images/team/team-5.jpg",
-    focus: "44% 20%",
-    tag: "Client Partnerships",
-    bio: "Dedicated to transparent communication, agile project velocity, and ensuring measurable ROI for every client partnership.",
-    skills: ["Account Management", "Client Strategy", "Agile Delivery", "Partnership Success"],
-  },
-  {
-    id: "aman-sharma",
-    name: "Aman Sharma",
-    role: "Full-Stack Engineer",
-    category: "engineering",
-    src: "/images/team/team-6.jpg",
-    focus: "center 22%",
-    tag: "Engineering",
-    bio: "Building high-performance Next.js applications, robust APIs, scalable databases, and mission-critical cloud solutions.",
-    skills: ["Full-Stack Dev", "Next.js / React", "TypeScript", "Node.js & Cloud"],
-  },
-  {
-    id: "rohit-verma",
-    name: "Rohit Verma",
-    role: "Mobile App Lead",
-    category: "engineering",
-    src: "/images/team/team-7.jpg",
-    focus: "center 20%",
-    tag: "Mobile Apps",
-    bio: "Specializing in cross-platform React Native and iOS/Android app architectures, offline sync, and fluid animations.",
-    skills: ["React Native", "iOS & Android", "State Management", "Mobile APIs"],
-  },
-  {
-    id: "simran-kaur",
-    name: "Simran Kaur",
-    role: "Performance Marketing Lead",
+    id: "shanu-kansal",
+    name: "Shanu Kansal",
+    role: "Account Manager, Sales (Domestic)",
+    country: "INDIA",
     category: "marketing",
-    src: "/images/team/team-8.jpg",
-    focus: "center 18%",
-    tag: "Marketing & PPC",
-    bio: "Driving multi-channel user acquisition, Google Ads, Meta campaigns, and high-converting marketing funnels.",
-    skills: ["Google Ads", "Meta Ads", "Funnel Optimization", "Data Analytics"],
+    src: "/images/team/shanu-kansal.jpg",
+    focus: "center 20%",
+    tag: "Domestic Sales",
+    bio: "4+ years experience in the field of customer support. Sets up meetings with potential clients, converts leads into sales and nurtures strong client relationships.",
+    skills: ["Client Relations", "Lead Conversion", "Domestic Sales", "Account Management"],
   },
   {
-    id: "vikram-malhotra",
-    name: "Vikram Malhotra",
-    role: "Cloud & DevOps Architect",
-    category: "engineering",
+    id: "roma-gupta",
+    name: "Roma Gupta",
+    role: "Assistant Manager, International Business",
+    country: "CANADA",
+    category: "marketing",
+    src: "/images/team/roma-gupta.jpg",
+    focus: "center 20%",
+    tag: "International Sales",
+    bio: "Sales promotion and business development in domestic as well as international markets. Identifies and develops international marketing opportunities in foreign countries.",
+    skills: ["International Business", "Cross-Border Sales", "Global Markets", "Brand Outreach"],
+  },
+  {
+    id: "manish-gupta",
+    name: "Manish Gupta",
+    role: "Graphic & Multimedia Consultant",
+    country: "INDIA",
+    category: "design",
+    src: "/images/team/manish-gupta.jpg",
+    focus: "center 15%",
+    tag: "Multimedia & UX",
+    bio: "23+ years experience in multimedia, graphics, motion, brand and UX consulting with work exposure across India, Indonesia and Singapore.",
+    skills: ["Multimedia & Motion", "Brand Strategy", "UX Consulting", "Graphic Design"],
+  },
+  {
+    id: "chirag-manocha",
+    name: "Chirag Manocha",
+    role: "Content & Blog Writer",
+    country: "INDIA",
+    category: "marketing",
+    src: "/images/team/chirag-manocha.jpg",
+    focus: "center 20%",
+    tag: "Content Strategy",
+    bio: "Writes creative, unique and relevant content with the ability to transform technical and digital information into compelling stories.",
+    skills: ["SEO Copywriting", "Content Strategy", "Technical Writing", "Brand Narrative"],
+  },
+  {
+    id: "akshay-kumar",
+    name: "Akshay Kumar",
+    role: "Legal & Admin Support",
+    country: "INDIA",
+    category: "leadership",
+    src: "/images/team/akshay-kumar.jpg",
+    focus: "center 20%",
+    tag: "Legal & Admin",
+    bio: "Analyzes contracts and agreements for payment recovery, recommends legal actions and advises on negotiation tactics for resolving disputes.",
+    skills: ["Legal Support", "Contract Analysis", "Dispute Negotiation", "Compliance"],
+  },
+  {
+    id: "kanha-makkar",
+    name: "Kanha Makkar",
+    role: "Product Photography & Videography",
+    country: "INDIA",
+    category: "design",
+    src: "/images/team/kanha-makkar.jpg",
+    focus: "center 18%",
+    tag: "Media & Photo",
+    bio: "2+ years experience in product photography – developing creative concepts and shot lists aligned with brand identity and campaign goals.",
+    skills: ["Product Photography", "Commercial Video", "Lighting & Composition", "Visual Concepts"],
+  },
+  {
+    id: "harshit-thakur",
+    name: "Harshit Thakur",
+    role: "Graphic & Multimedia, 3D Animation",
+    country: "INDIA",
+    category: "design",
     src: "/images/team/team-9.jpg",
     focus: "center 18%",
-    tag: "Cloud & DevOps",
-    bio: "Managing multi-cloud AWS and GCP infrastructures, automated CI/CD pipelines, container orchestration, and cybersecurity.",
-    skills: ["AWS / GCP", "Docker & Kubernetes", "CI/CD Pipelines", "Zero Downtime"],
+    tag: "3D & Motion",
+    bio: "5+ years experience in 2D and 3D animation, motion graphics and AR experiences – from character design and timing to compositing.",
+    skills: ["3D Animation", "Motion Graphics", "AR Experiences", "Compositing"],
   },
   {
-    id: "ananya-sen",
-    name: "Ananya Sen",
-    role: "Senior Product Designer",
-    category: "design",
-    src: "/images/team/team-10.jpg",
-    focus: "center 20%",
-    tag: "Design & UX",
-    bio: "Transforming complex business logic into effortless, accessible, and delightful user journeys and prototypes.",
-    skills: ["Prototyping", "User Research", "Wireframing", "Design Systems"],
-  },
-  {
-    id: "harpreet-singh",
-    name: "Harpreet Singh",
-    role: "Backend & AI Engineer",
+    id: "amanpreet-singh",
+    name: "Amanpreet Singh",
+    role: "Front-End Developer & Designer",
+    country: "INDIA",
     category: "engineering",
-    src: "/images/team/team-11.jpg",
+    src: "/images/team/amanpreet-singh.jpg",
+    focus: "center 18%",
+    tag: "Frontend & UI",
+    bio: "5+ years experience in front-end design and development with strong graphic design skills, a keen eye for visual composition and timely delivery.",
+    skills: ["Frontend Engineering", "UI/UX Design", "Next.js & React", "Responsive Web"],
+  },
+  {
+    id: "jitin-goel",
+    name: "Jitin Goel",
+    role: "Networking Manager",
+    country: "CANADA",
+    category: "engineering",
+    src: "/images/team/jitin-goel.jpg",
     focus: "center 15%",
-    tag: "Backend & AI",
-    bio: "Engineering high-throughput microservices, vector search integrations, Python backend pipelines, and database optimizations.",
-    skills: ["Python", "Node.js", "AI Integrations", "PostgreSQL / Redis"],
+    tag: "Networking & Infra",
+    bio: "8+ years experience in server and network management ensuring high availability, security and performance of IT systems.",
+    skills: ["Server Management", "Network Infrastructure", "System Security", "High Availability"],
   },
   {
-    id: "pooja-mehra",
-    name: "Pooja Mehra",
-    role: "Content & Online PR Lead",
-    category: "marketing",
-    src: "/images/team/team-12.jpg",
-    focus: "center 20%",
-    tag: "Content & PR",
-    bio: "Crafting authoritative editorial narratives, brand positioning, online press releases, and corporate thought leadership.",
-    skills: ["Brand Storytelling", "Online PR", "Editorial Strategy", "SEO Copywriting"],
-  },
-  {
-    id: "kunal-kapoor",
-    name: "Kunal Kapoor",
-    role: "Frontend Developer",
+    id: "jeenu-maluja",
+    name: "Jeenu Maluja",
+    role: "Sr. Developer (.NET)",
+    country: "INDIA",
     category: "engineering",
-    src: "/images/team/team-13.jpg",
+    src: "/images/team/jeenu-maluja.jpg",
     focus: "center 20%",
-    tag: "Frontend",
-    bio: "Passionate about creating modern, accessible, responsive user interfaces with Next.js, Tailwind, and interactive GSAP animations.",
-    skills: ["Next.js", "React.js", "CSS Modules", "Web Performance"],
+    tag: "Sr. .NET Backend",
+    bio: "20+ years of strong programming and troubleshooting skills using C#, ASP.Net and MS SQL, with MVC, Web API and Angular experience.",
+    skills: ["ASP.NET Core", "C#", "MS SQL / Databases", "Web APIs & Angular"],
   },
   {
-    id: "jaspreet-kaur",
-    name: "Jaspreet Kaur",
-    role: "SEO & Growth Specialist",
-    category: "marketing",
-    src: "/images/team/team-14.jpg",
-    focus: "center 20%",
-    tag: "SEO & Growth",
-    bio: "Ranking client websites #1 across Google with technical audits, keyword optimization, and high-authority link strategies.",
-    skills: ["Technical SEO", "Keyword Research", "On-Page SEO", "Schema & SERP"],
-  },
-  {
-    id: "siddharth-roy",
-    name: "Siddharth Roy",
-    role: "QA & Automation Engineer",
+    id: "subhadeep-chanda",
+    name: "Subhadeep Chanda",
+    role: "AI Researcher & Software Developer",
+    country: "INDIA",
     category: "engineering",
-    src: "/images/team/team-15.jpg",
-    focus: "center 20%",
-    tag: "Quality Assurance",
-    bio: "Guaranteeing bug-free software releases with automated end-to-end testing, performance profiling, and security benchmarks.",
-    skills: ["Playwright / Cypress", "API Testing", "Load Testing", "Quality Control"],
+    src: "/images/team/subhadeep-chanda.jpg",
+    focus: "center 18%",
+    tag: "AI & Engineering",
+    bio: "Specializing in artificial intelligence research, machine learning, and full-stack software development to build intelligent, scalable digital solutions.",
+    skills: ["AI Research", "Machine Learning", "Full-Stack Dev", "Intelligent Systems"],
   },
   {
-    id: "tanya-arora",
-    name: "Tanya Arora",
-    role: "Social Media & Brand Strategist",
-    category: "marketing",
-    src: "/images/team/team-16.jpg",
+    id: "anjishnu-shadu",
+    name: "Anjishnu Shadu",
+    role: "Software Developer & Designer",
+    country: "INDIA",
+    category: "engineering",
+    src: "/images/team/anjishnu-shadu.jpg",
+    focus: "center 18%",
+    tag: "Developer & UI",
+    bio: "Creative software developer and UI/UX designer crafting intuitive, high-performance applications with sleek user interfaces.",
+    skills: ["Full Stack Dev", "UI/UX Design", "TypeScript / React", "Performance Tuning"],
+  },
+  {
+    id: "ashwani-tuli",
+    name: "Ashwani Tuli",
+    role: "Product Design & Maintain Servers",
+    country: "INDIA",
+    category: "leadership",
+    src: "/images/team/ashwani-tuli.jpg",
     focus: "center 20%",
-    tag: "Social Media",
-    bio: "Elevating brand presence across LinkedIn, Instagram, YouTube, and X with creative campaigns and viral community engagement.",
-    skills: ["Social Campaigns", "Community Growth", "Visual Content", "Brand Identity"],
+    tag: "Product & Systems",
+    bio: "Specializing in digital product design and server maintenance, ensuring reliable system uptime, robust infrastructure, and seamless user experiences.",
+    skills: ["Product Design", "Server Maintenance", "System Uptime", "Infrastructure"],
+  },
+  {
+    id: "komal-preet",
+    name: "Komal Preet",
+    role: "Sr. Accountant & Billing",
+    country: "INDIA",
+    category: "leadership",
+    src: "/images/team/komal-preet.jpg",
+    focus: "center 20%",
+    tag: "Finance & Billing",
+    bio: "Overseeing financial accounting, billing operations, and compliance with precision to ensure streamlined cash flows and transparent financial management.",
+    skills: ["Financial Accounting", "Billing Operations", "Compliance", "Cash Flow Optimization"],
   },
   {
     id: "office-workstations",
@@ -247,6 +288,9 @@ export default function TeamSection() {
   const [activeModalItem, setActiveModalItem] = useState<TeamMemberItem | null>(null);
   const isPausedRef = useRef(false);
   const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const coreTeamCount = TEAM_DATA.filter((i) => i.category !== "culture").length;
+  const cultureCount = TEAM_DATA.filter((i) => i.category === "culture").length;
 
   const filteredItems = TEAM_DATA.filter((item) => {
     if (filter === "team") return item.category !== "culture";
@@ -368,7 +412,7 @@ export default function TeamSection() {
             The People Behind <em className={styles.serif}>Webczar.</em>
           </h2>
           <p className={styles.lede}>
-            Meet our 16 multidisciplinary software engineers, AI developers, product designers, and growth
+            Meet our {coreTeamCount} multidisciplinary software engineers, AI developers, product designers, and growth
             strategists based at our Mohali tech headquarters.
           </p>
         </div>
@@ -393,7 +437,7 @@ export default function TeamSection() {
             aria-selected={filter === "team"}
           >
             <span>Core Team Members</span>
-            <span className={styles.tabCount}>16</span>
+            <span className={styles.tabCount}>{coreTeamCount}</span>
           </button>
           <button
             type="button"
@@ -403,7 +447,7 @@ export default function TeamSection() {
             aria-selected={filter === "culture"}
           >
             <span>Office Life &amp; Moments</span>
-            <span className={styles.tabCount}>4</span>
+            <span className={styles.tabCount}>{cultureCount}</span>
           </button>
         </div>
 
@@ -475,7 +519,9 @@ export default function TeamSection() {
                   </span>
                   <div className={styles.cardContent}>
                     <span className={styles.cardName}>{item.name}</span>
-                    <span className={styles.cardRole}>{item.role}</span>
+                    <span className={styles.cardRole}>
+                      {item.country ? `${item.country} • ${item.role}` : item.role}
+                    </span>
                     <span className={styles.cardHint}>Click to view bio ↗</span>
                   </div>
                 </div>
@@ -515,7 +561,7 @@ export default function TeamSection() {
             </div>
             <div className={styles.highlightItem}>
               <span className={styles.highlightDot} />
-              <span>16 Core Specialists</span>
+              <span>{coreTeamCount} Core Specialists</span>
             </div>
             <div className={styles.highlightItem}>
               <span className={styles.highlightDot} />
@@ -561,7 +607,9 @@ export default function TeamSection() {
             <div className={styles.modalInfoSide}>
               <span className={styles.modalTag}>{activeModalItem.tag}</span>
               <h3 className={styles.modalName}>{activeModalItem.name}</h3>
-              <p className={styles.modalRole}>{activeModalItem.role}</p>
+              <p className={styles.modalRole}>
+                {activeModalItem.country ? `${activeModalItem.country} • ${activeModalItem.role}` : activeModalItem.role}
+              </p>
               <p className={styles.modalBio}>{activeModalItem.bio}</p>
               <div className={styles.modalSkills}>
                 {activeModalItem.skills.map((skill) => (

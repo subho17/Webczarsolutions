@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+
     title: "Our Team & Leadership | Webczar Solutions",
     description:
       "Meet the passionate leadership, software engineers, UI/UX designers, and digital growth strategists at Webczar Solutions in Mohali, Punjab.",
