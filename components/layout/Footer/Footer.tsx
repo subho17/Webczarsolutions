@@ -278,7 +278,7 @@ export default function Footer() {
               X ↗
             </a>
             <a
-              href="https://www.linkedin.com/in/gagan-kalra-462bb1343/"
+              href="https://www.linkedin.com/company/webczarsolutions"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialChip}

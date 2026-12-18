@@ -37,8 +37,7 @@ export const PAYMENT_GATEWAYS: PaymentGateway[] = [
       "RBI-compliant payment processor",
       "Instant digital GST receipt",
     ],
-    // REPLACE THIS WITH YOUR REAL INSTAMOJO LINK LATER
-    paymentUrl: "https://imjo.in/webczar-pay",
+    paymentUrl: "https://www.instamojo.com/@webczarsolutions/",
     isInternational: false,
   },
   {
@@ -63,8 +62,7 @@ export const PAYMENT_GATEWAYS: PaymentGateway[] = [
       "PCI-DSS Level 1 certified",
       "Automated webhook invoice dispatch",
     ],
-    // REPLACE THIS WITH YOUR REAL RAZORPAY LINK LATER
-    paymentUrl: "https://rzp.io/l/webczar-solutions",
+    paymentUrl: "https://razorpay.me/@webczarsolutions",
     isInternational: false,
   },
   {
@@ -89,8 +87,7 @@ export const PAYMENT_GATEWAYS: PaymentGateway[] = [
       "Superfast mobile-first checkout",
       "Direct settlement notifications",
     ],
-    // REPLACE THIS WITH YOUR REAL PAYTM LINK LATER
-    paymentUrl: "https://paytm.me/webczar-pay",
+    paymentUrl: "https://paytmpayments.com",
     isInternational: false,
   },
   {
@@ -115,8 +112,7 @@ export const PAYMENT_GATEWAYS: PaymentGateway[] = [
       "No Indian account required for overseas clients",
       "Instant currency conversion",
     ],
-    // REPLACE THIS WITH YOUR REAL PAYPAL LINK LATER
-    paymentUrl: "https://paypal.me/webczarsolutions",
+    paymentUrl: "https://paypal.me/smsmedia?locale.x=en_GB&country.x=IN",
     isInternational: true,
   },
   {
@@ -141,8 +137,7 @@ export const PAYMENT_GATEWAYS: PaymentGateway[] = [
       "Optimized for international clients",
       "Instant electronic receipt dispatch",
     ],
-    // REPLACE THIS WITH YOUR REAL STRIPE LINK LATER
-    paymentUrl: "https://buy.stripe.com/webczar-invoice",
+    paymentUrl: "https://buy.stripe.com/fZuaEYgxyfpo01f0nrg3601",
     isInternational: true,
   },
 ];

@@ -42,12 +42,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: "center 22%",
   },
   {
-    name: "Harvinder Singh",
-    role: ".NET Developer, CRM & Apps",
-    src: "/images/team/harvinder-singh.jpg",
-    focus: "center 15%",
-  },
-  {
     name: "Kajal Thakur",
     role: "HR & Administration",
     src: "/images/team/kajal-thakur.jpg",
@@ -94,7 +88,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Harshit Thakur",
     role: "Graphic & Multimedia, 3D Animation",
-    src: "/images/team/team-9.jpg",
+    src: "/images/team/harshit-thakur.jpg",
     focus: "center 18%",
   },
   {
@@ -116,18 +110,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Sr. Developer (.NET)",
     src: "/images/team/jeenu-maluja.jpg",
     focus: "center 20%",
-  },
-  {
-    name: "Subhadeep Chanda",
-    role: "AI Researcher & Software Developer",
-    src: "/images/team/subhadeep-chanda.jpg",
-    focus: "center 18%",
-  },
-  {
-    name: "Anjishnu Shadu",
-    role: "Software Developer & Designer",
-    src: "/images/team/anjishnu-shadu.jpg",
-    focus: "center 18%",
   },
   {
     name: "Ashwani Tuli",
@@ -208,7 +190,7 @@ const SOCIALS = [
   { name: "Instagram", mark: "instagram", href: "https://www.instagram.com/webczarsolutions/" },
   { name: "YouTube", mark: "youtube", href: "https://www.youtube.com/channel/UCsmqfDaULklu3RR7iy5BwBQ" },
   { name: "X", mark: "x", href: "https://x.com/webczarsolution" },
-  { name: "LinkedIn", mark: "linkedin", href: "https://www.linkedin.com/in/gagan-kalra-462bb1343/" },
+  { name: "LinkedIn", mark: "linkedin", href: "https://www.linkedin.com/company/webczarsolutions" },
   { name: "Pinterest", mark: "pinterest", href: "https://in.pinterest.com/smsmediagrpchd/" },
   { name: "WhatsApp", mark: "whatsapp", href: "https://whatsapp.com/channel/0029Vaf8Pq40lwgrhkGwJU3o" },
   { name: "Google", mark: "google", href: "https://share.google/p1v6dLB0JHKNpodWx" },

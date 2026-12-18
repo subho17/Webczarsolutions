@@ -30,6 +30,8 @@ function getPortalBg(id: string): string {
     case "ivr-service":
       return "rgba(14, 165, 233, 0.1)";
     case "ai-voice-calling":
+    case "ai-voice-panel-1":
+    case "ai-voice-panel-2":
       return "rgba(245, 158, 11, 0.12)";
     case "whatsapp-iq":
       return "rgba(239, 68, 68, 0.1)";
@@ -53,6 +55,8 @@ function getPortalColor(id: string): string {
     case "ivr-service":
       return "#0284c7";
     case "ai-voice-calling":
+    case "ai-voice-panel-1":
+    case "ai-voice-panel-2":
       return "#d97706";
     case "whatsapp-iq":
       return "#dc2626";
@@ -92,6 +96,8 @@ function getPortalIcon(id: string) {
         </svg>
       );
     case "ai-voice-calling":
+    case "ai-voice-panel-1":
+    case "ai-voice-panel-2":
       return (
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
